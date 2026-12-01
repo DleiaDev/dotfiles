@@ -51,6 +51,8 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+require("render-markdown").setup({})
+
 require("todo-comments").setup({})
 
 require("nvim-highlight-colors").setup({
