@@ -27,6 +27,23 @@ local function recording()
 	return reg == "" and "" or "recording @" .. reg
 end
 
+local function search_count()
+	if vim.v.hlsearch == 0 then
+		return ""
+	end
+	local ok, result = pcall(vim.fn.searchcount, { maxcount = 999, timeout = 250 })
+	if not ok or result.total == nil or result.total == 0 then
+		return ""
+	end
+	if result.incomplete == 1 then
+		return "?/?"
+	end
+	local limit = ">" .. result.maxcount
+	local current = result.current > result.maxcount and limit or tostring(result.current)
+	local total = result.incomplete == 2 and limit or tostring(result.total)
+	return current .. "/" .. total
+end
+
 require("lualine").setup({
 	options = {
 		theme = "auto",
@@ -41,6 +58,7 @@ require("lualine").setup({
 			pretty_path,
 		},
 		lualine_x = {
+			search_count,
 			recording,
 			{
 				"diagnostics",
